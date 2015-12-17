@@ -1,1 +1,5 @@
-Welcome to the typescript-generator wiki!
+For general overview see [README](../..).
+
+Details
+-------
+[Automatic JSON classes discovery from JAX-RS Application](../JAX-RS-Application)
