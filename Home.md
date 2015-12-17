@@ -1,5 +1,5 @@
-For general overview see [README](../..).
+For general overview see [README](..).
 
 Details
 -------
-[Automatic JSON classes discovery from JAX-RS Application](../JAX-RS-Application)
+[Automatic JSON classes discovery from JAX-RS Application](JAX-RS-Application)
