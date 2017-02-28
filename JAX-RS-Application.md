@@ -1,7 +1,23 @@
-typescript-generator is able to process JAX-RS application:
+typescript-generator has support for JAX-RS application:
 
-1. It can automatically **discover JSON classes** used in JAX-RS REST service to generate TypeScript declarations for them.
-2. It can also **generate client** class (or just interface) for JAX-RS REST service.
+1. It can **discover REST resource and JSON classes** used in JAX-RS REST service.
+2. It can **generate client** for JAX-RS REST service. Currently client can be:
+  - Axios client implementation usable out of the box (`AxiosClientExtension` extension)
+  - generic client class which delegates requests to some library (`generateJaxrsApplicationClient` parameter)
+  - or just TypeScript interface (`generateJaxrsApplicationInterface` parameter)
+
+You can start with this Maven example which automatically discovers REST resources and generates Axios service client:
+``` xml
+<configuration>
+    <outputFileType>implementationFile</outputFileType>
+    <outputKind>module</outputKind>
+    <classesFromAutomaticJaxrsApplication>true</classesFromAutomaticJaxrsApplication>
+    <extensions>
+        <extension>cz.habarta.typescript.generator.ext.AxiosClientExtension</extension>
+    </extensions>
+</configuration>
+```
+Below are details of 1. class discovery and 2. generated clients.
 
 # 1. Class discovery from JAX-RS application
 
@@ -155,7 +171,7 @@ interface HttpClient {
 }
 ```
 
-This interface can be implemented in typescript-generator extension or in user code.
+This interface can be implemented in typescript-generator extension (like `cz.habarta.typescript.generator.ext.AxiosClientExtension`) or in user code.
 
 > Note that you can create multiple instances of client class.
 This can be useful for example for tests running in Node.js
