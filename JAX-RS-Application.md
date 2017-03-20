@@ -213,6 +213,15 @@ Here is Maven example with customization for axios library:
 </configuration>
 ```
 
+## Options for grouping operations (namespacing)
+
+By default single client class with all REST operations is generated. This is convenient but often results in many name conflicts. So it is possible to organize operations using `jaxrsNamespacing` parameter. Options are:
+- `singleObject` means that one object with all operations will be generated (default)
+- `perResource` means that for each **root** resource one object will be generated
+- `byAnnotation` means that operations will be grouped by annotating **root** resources with annotation specified using `jaxrsNamespacingAnnotation` parameter.
+
+Format of `jaxrsNamespacingAnnotation` parameter is _`<annotationClass>#<annotationElement>`_ - for example `io.swagger.annotations.Api#value`. _`<annotationElement>`_ can be omitted and defaults to `value` - for example `io.swagger.annotations.Api`.
+
 ## Interface for JAX-RS application
 
 Instead of (or in addition to) client class it is also possible to generate TypeScript interface for JAX-RS application.
