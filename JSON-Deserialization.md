@@ -3,8 +3,8 @@
 
 typescript-generator can generate TypeScript classes but when you parse JSON you get simple objects that are not instances of any classes.
 
-This extension - `cz.habarta.typescript.generator.ext.JsonDeserializationExtension` - can generate methods that allow to "deserialize" JSON data into instances of generated classes.
-It adds "copy" methods to classes which receive pure object, create new instance of the class and recursivelly copy its properties from data object to the instance of class.
+You can use JSON deserialization extension - `cz.habarta.typescript.generator.ext.JsonDeserializationExtension` - which generates methods that allow to "deserialize" JSON data into instances of generated classes.
+It adds "copy" methods to classes which receive pure object, create new instance of the class and recursivelly copy properties from data object to the instance of class.
 
 Let's say we have following class `User`:
 ``` typescript
@@ -72,7 +72,7 @@ If you are also generating REST application client you can let this extension to
 
 ### Adding methods to generated classes
 
-If you have generated classes and JSON data deserialized to instances of these classes you can add your methods to these classes. Here an example:
+If you have generated classes and JSON data deserialized into instances of these classes you can add your custom methods to these classes. Here is an example:
 
 ``` TypeScript
 // augment User class
