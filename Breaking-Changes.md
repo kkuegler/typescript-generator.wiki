@@ -1,6 +1,10 @@
 
 For all changes see release notes on [Releases](https://github.com/vojtechhabarta/typescript-generator/releases) page.
 
+# Version 2.7.447 (2018-09-26)
+
+- When overriding property type using `@ApiModelProperty.dataType` annotation now `@ApiModelProperty.required` is used for determining property optionality. This means that now such properties are optional by default because default value of `required` is `false`.
+
 # Version 2.0.400 (2018-01-07)
 
 - Java 8 or higher is required
