@@ -1,6 +1,20 @@
 
 For all changes see release notes on [Releases](https://github.com/vojtechhabarta/typescript-generator/releases) page.
 
+# Version 2.16.538 (2019-07-30)
+
+- Tagged unions are not generated for classes with duplicate property from Jackson `@JsonTypeInfo` annotation ([#392](https://github.com/vojtechhabarta/typescript-generator/issues/392))
+- New syntax for generic classes in `customTypeMappings` parameter ([#384](https://github.com/vojtechhabarta/typescript-generator/issues/384))
+- `AxiosClientExtension` updated to axios 0.19.0 ([#379](https://github.com/vojtechhabarta/typescript-generator/issues/379))
+
+# Version 2.13.489 (2019-04-03)
+
+- Refactoring needed for Spring support breaks typescript-generator usage from Java (it should not break usage from Maven and Gradle)
+
+# Version 2.10.466 (2018-12-03)
+
+- Custom type mapping with generics broke mapping of generic classes to non-generic types like `string`
+
 # Version 2.7.447 (2018-09-26)
 
 - When overriding property type using `@ApiModelProperty.dataType` annotation now `@ApiModelProperty.required` is used for determining property optionality. This means that now such properties are optional by default because default value of `required` is `false`.
