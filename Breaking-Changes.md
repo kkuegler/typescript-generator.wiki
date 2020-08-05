@@ -1,6 +1,13 @@
 
 For all changes see release notes on [Releases](https://github.com/vojtechhabarta/typescript-generator/releases) page.
 
+# Version 2.25.695 (2020-08-05)
+
+- Jackson2 tagged unions: including root class of hierarchy in union [#497](https://github.com/vojtechhabarta/typescript-generator/pull/497)
+  - make root class `abstract` if you don't want discriminant value for this class to be included in union
+- Gson: excluding **static** fields by default [#496](https://github.com/vojtechhabarta/typescript-generator/issues/496)
+  - use `excludeFieldsWithModifiers` parameter if you want to include `static` fields
+
 # Version 2.16.538 (2019-07-30)
 
 - Tagged unions are not generated for classes with duplicate property from Jackson `@JsonTypeInfo` annotation ([#392](https://github.com/vojtechhabarta/typescript-generator/issues/392))
