@@ -7,6 +7,8 @@ This parameter can be combined with other input parameters (`classes` and `class
 (for example if class `A` has a propery of type `B` then `B` will be also included regardless of its name).
 This transitive mechanism applies to all input parameters.
 
+Classes can be excluded one by one by using `excludeClasses` parameter. It is also possible to exclude multiple classes at once by using `excludeClassPatterns` parameter.
+
 Globbing syntax
 ---------------
 Class name glob patterns support two wildcards.
@@ -19,6 +21,7 @@ Example patterns
 - `cz.habarta.example.**` - pattern for classes in `cz.habarta.example` package and all sub-packages
 - `cz.habarta.**Json` - pattern for classes ending with `Json` suffix
 - `**.dto.*` - pattern for classes in any `dto` package
+- `**$Companion` - pattern useful for excluding Kotlin _companion objects_
 
 Maven example
 -------------
