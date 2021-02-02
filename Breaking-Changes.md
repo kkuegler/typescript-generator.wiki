@@ -1,6 +1,38 @@
 
 For all changes see release notes on [Releases](https://github.com/vojtechhabarta/typescript-generator/releases) page.
 
+# Version 2.28.785 (2021-01-02)
+
+- Tagged unions generated for EXISTING_PROPERTY discriminant ([#582](https://github.com/vojtechhabarta/typescript-generator/pull/582))
+  - if this feature is not desireable you can use [disableTaggedUnionAnnotations](https://www.habarta.cz/typescript-generator/maven/typescript-generator-maven-plugin/generate-mojo.html#disableTaggedUnionAnnotations) parameter to disable it for classes annotated with specified annotation(s)
+
+# Version 2.27.744 (2020-11-17)
+
+- Read-only and write-only properties (Jackson2, JSDoc tags) ([#579](https://github.com/vojtechhabarta/typescript-generator/pull/579))
+  - this change can produce unexpected properties (those detected by deserializer), if you don't want those properties you can configure visibility of setters and creators using [jackson2Configuration](https://www.habarta.cz/typescript-generator/maven/typescript-generator-maven-plugin/generate-mojo.html#jackson2Configuration) parameter
+
+**Gradle sample**
+``` groovy
+generateTypeScript {
+    jsonLibrary = 'jackson2'
+    jackson2Configuration = [
+        setterVisibility: 'NONE'
+        creatorVisibility: 'NONE'
+    ]
+}
+```
+
+**Maven sample**
+``` xml
+<configuration>
+    <jsonLibrary>jackson2</jsonLibrary>
+    <jackson2Configuration>
+        <setterVisibility>NONE</setterVisibility>
+        <creatorVisibility>NONE</creatorVisibility>
+    </jackson2Configuration>
+</configuration>
+```
+
 # Version 2.25.695 (2020-08-05)
 
 - Jackson2 tagged unions: including root class of hierarchy in union [#497](https://github.com/vojtechhabarta/typescript-generator/pull/497)
