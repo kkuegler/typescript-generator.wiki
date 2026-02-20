@@ -46,9 +46,9 @@ Library can be added using `importDeclarations` parameter (or `referencedFiles` 
 _Maven pom.xml_
 ``` xml
 <plugin>
-    <groupId>cz.habarta.typescript-generator</groupId>
+    <groupId>io.github.kkuegler</groupId>
     <artifactId>typescript-generator-maven-plugin</artifactId>
-    <version>FILL_LATEST_RELEASE_HERE</version>
+    <version>4.x.y</version>
     <configuration>
         <!-- common settings -->
     </configuration>
