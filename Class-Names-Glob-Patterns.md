@@ -4,7 +4,7 @@ Any class whose name matches any of the specified patterns will be included unle
 This parameter can be combined with other input parameters (`classes` and `classesFromJaxrsApplication`).
 
 > Note: class dependencies will be also included even if they do not match any pattern
-(for example if class `A` has a propery of type `B` then `B` will be also included regardless of its name).
+(for example if class `A` has a property of type `B` then `B` will be also included regardless of its name).
 This transitive mechanism applies to all input parameters.
 
 Classes can be excluded one by one by using `excludeClasses` parameter. It is also possible to exclude multiple classes at once by using `excludeClassPatterns` parameter.
@@ -27,9 +27,9 @@ Maven example
 -------------
 ``` xml
 <plugin>
-    <groupId>cz.habarta.typescript-generator</groupId>
+    <groupId>io.github.kkuegler</groupId>
     <artifactId>typescript-generator-maven-plugin</artifactId>
-    <version>1.7.x</version>
+    <version>4.1.0</version>
     <executions>
         <execution>
             <id>generate</id>
